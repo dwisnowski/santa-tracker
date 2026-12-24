@@ -1,58 +1,78 @@
 # Deploying Santa Command Center on wildideazone.com
 
-**Target hostname:** `santa.wildideazone.com`  
-**Zone:** `wildideazone.com` (Cloudflare)
+**Live hostname:** `https://santa.wildideazone.com`  
+**Zone:** `wildideazone.com` (Cloudflare)  
+**Repo:** [github.com/dwisnowski/santa-tracker](https://github.com/dwisnowski/santa-tracker)
 
-This app is a static Vite build (`npm run build` → `dist/`). No server secrets or backend are required for v1.
+Static Vite app: `npm run build` writes to `dist/`. No backend or secrets for v1.
 
-## 1. Grok publish-app (hosted preview)
+## Primary: Cloudflare Pages (GitHub)
 
-Source repo: [github.com/dwisnowski/santa-tracker](https://github.com/dwisnowski/santa-tracker). After changes are pushed to `main`:
+Connect Pages to GitHub so every push to `main` builds and deploys automatically.
 
-1. From the project root, ensure `npm run build` passes.
-2. Use **publish-app** with:
-   - `suggested_slug`: `santa-tracker`
-   - `visibility`: **public**
-3. Note the **preview URL** returned in the publish result (use it for smoke tests before DNS is live).
+### One-time setup (Cloudflare dashboard)
 
-Republish after each release you want visitors to see.
+1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) for **Dwisnows@gmail.com's Account**.
+2. **Create** → continue to **Pages** → **Import an existing Git repository**.
+3. Choose **GitHub**, authorize if prompted, then select **`dwisnowski/santa-tracker`**.
+4. **Build settings:**
 
-## 2. Custom subdomain DNS (David — Cloudflare)
+   | Setting | Value |
+   |--------|--------|
+   | Production branch | `main` |
+   | Framework preset | None (or Vite if offered) |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Root directory | `/` |
 
-The zone `wildideazone.com` is on Cloudflare (see [Pika-pika `docs/cloudflare-access.md`](https://origin.cursor.com/dwisnowski/Pika-pika/blob/beagleboneblack/docs/cloudflare-access.md) for the same zone pattern used on `pika.wildideazone.com`).
+5. **Save and deploy**. Note the `*.pages.dev` URL (project name is usually `santa-tracker`).
 
-For a **public** Santa tracker (no Cloudflare Access gate, unlike Pika):
+### Custom domain
 
-1. Log in to the [Cloudflare dashboard](https://dash.cloudflare.com) → **wildideazone.com** → **DNS** → **Records**.
-2. Add or edit a record:
-   - **Type:** `CNAME`
-   - **Name:** `santa`
-   - **Target:** the hostname Grok publish-app provides for custom domains *or* your Cloudflare Pages / Workers host — use the exact target from the publish-app custom-domain instructions when available.
-   - **Proxy status:** Proxied (orange cloud) is recommended for TLS and caching on static assets.
-3. If using **Cloudflare Pages** instead of publish-app directly:
-   - Create a project, connect [github.com/dwisnowski/santa-tracker](https://github.com/dwisnowski/santa-tracker), set build command `npm run build`, output directory `dist`.
-   - Add custom domain `santa.wildideazone.com` in the Pages project; Cloudflare will create the DNS record for you.
+1. In the Pages project → **Custom domains** → **Set up a domain**.
+2. Enter `santa.wildideazone.com`. Cloudflare adds the DNS record on `wildideazone.com` when the zone is on the same account (proxied recommended).
+
+If you add DNS manually instead: **CNAME** `santa` → `<project-name>.pages.dev`, proxied (orange cloud).
 
 ### SSL
 
-With the record proxied, Cloudflare issues edge certificates automatically. No origin certificate is needed for static hosting.
+With the record proxied, Cloudflare provisions edge TLS automatically.
 
-## 3. Verify
+### Optional: deploy `dist/` from your Mac (after the Pages project exists)
+
+Requires [Wrangler](https://developers.cloudflare.com/workers/wrangler/) logged in (`wrangler login`). Does not replace Git auto-deploy; useful for testing a build before push:
+
+```bash
+npm ci && npm run build
+npx wrangler pages deploy dist --project-name=santa-tracker --branch=main
+```
+
+**Important:** Do not create the Pages project with **Direct Upload** (Wrangler `pages project create` or drag-and-drop only) if you want Git integration—Cloudflare does not allow switching a project from Direct Upload to Git later. Create the project via **Import Git repository** first.
+
+### Cloudflare MCP (Cursor)
+
+To manage Pages from the **Cloudflare** MCP server (`execute`, `dns_records`, etc.), the connection needs **Pages Read/Write** scopes (`page.read` / `page.write`). Without them, API calls return authentication errors; use the dashboard steps above or Wrangler on a machine where `wrangler whoami` shows `pages (write)`.
+
+## Verify
 
 - `https://santa.wildideazone.com` loads the command center UI.
 - Globe and HUD counters update (~1 Hz).
-- Off-season: **REHEARSAL** or **COUNTDOWN** banner shows as expected.
+- Off-season: **REHEARSAL** or **COUNTDOWN** banner as expected.
 
-## 4. What not to do
+## Alternative: Grok publish-app (preview only)
 
-- Do not commit tunnel tokens (`.cloudflared.env` pattern on Pika is unrelated to this public site).
-- Do not put Cloudflare Access in front of `santa` unless you intentionally want a login gate for families.
+For a quick public preview without Pages/DNS, use **publish-app** from a Grok Build agent with `suggested_slug`: `santa-tracker`, `visibility`: **public**. That URL is separate from `santa.wildideazone.com` and is not the primary production host.
+
+## What not to do
+
+- Do not commit tunnel tokens or Cloudflare API tokens.
+- Do not put Cloudflare Access in front of `santa` unless you want a login gate.
 
 ## Reference
 
 | Item | Value |
 |------|--------|
-| Repo | [github.com/dwisnowski/santa-tracker](https://github.com/dwisnowski/santa-tracker) |
+| Local dev | [LOCAL.md](../LOCAL.md) — `npm run dev` → http://localhost:5173 |
 | Build | `npm ci && npm run build` |
 | Output | `dist/` |
 | Owner | David Wisnowski |
