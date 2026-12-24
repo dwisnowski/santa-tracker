@@ -7,6 +7,7 @@ import {
   type ArrivalStatus,
 } from '../lib/localArrival'
 import type { GeoState } from '../hooks/useLocalArrival'
+import { CountdownOrnaments } from './charts/festiveWidgets'
 
 type Props = {
   arrival: ArrivalStatus
@@ -97,6 +98,7 @@ function CountdownDisplay({ ms }: { ms: number }) {
   return (
     <div>
       <p className="text-sm text-[#f3d48a]/90">Arrives at your home in</p>
+      <CountdownOrnaments h={h} m={m} s={s} />
       <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#f4ead8] sm:text-3xl">
         {h.toLocaleString()}h {String(m).padStart(2, '0')}m {String(s).padStart(2, '0')}s
       </p>

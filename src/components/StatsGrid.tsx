@@ -3,6 +3,17 @@ import type { DeliveryStats } from '../lib/statsEngine'
 import { DonutChart } from './charts/DonutChart'
 import { ProgressRing } from './charts/ProgressRing'
 import { StackedBar } from './charts/StackedBar'
+import {
+  HomesRemainingIcon,
+  HomesVisitedIcon,
+  RooftopSleigh,
+  StatIconTile,
+  StockingFill,
+  TimezoneWheel,
+  TreeGrove,
+  WeatherBypass,
+  WorldFlags,
+} from './charts/statsWidgets'
 
 const GIFT_COLORS: Record<string, string> = {
   Toys: '#c41e3a',
@@ -22,7 +33,8 @@ type Props = { stats: DeliveryStats; compact?: boolean }
 
 export function StatsGrid({ stats: s, compact = false }: Props) {
   const totalHomes = s.homesVisited + s.homesRemaining
-  const visitedShare = totalHomes > 0 ? (s.homesVisited / totalHomes) * 100 : 0
+  const visitedShare = totalHomes > 0 ? s.homesVisited / totalHomes : 0
+  const treeLit = Math.min(5, Math.max(0, Math.round((s.treesServiced / 900_000_000) * 5)))
 
   const giftSlices = s.giftsByCategory.map((g) => ({
     label: g.label,
@@ -51,7 +63,7 @@ export function StatsGrid({ stats: s, compact = false }: Props) {
           <ProgressRing
             label="Homes visited"
             display={fmt(s.homesVisited)}
-            value={visitedShare}
+            value={visitedShare * 100}
             color="#3dba6a"
             size={ringSize}
           />
@@ -63,25 +75,41 @@ export function StatsGrid({ stats: s, compact = false }: Props) {
           <ProgressRing
             label="Homes visited"
             display={fmt(s.homesVisited)}
-            value={visitedShare}
+            value={visitedShare * 100}
             color="#3dba6a"
             size={ringSize}
           />
         </div>
       )}
 
-      <div
-        className={`grid grid-cols-2 gap-2 sm:grid-cols-3 ${compact ? 'mb-3' : 'mb-6 gap-3'}`}
-      >
-        <Stat label="Homes visited" value={fmt(s.homesVisited)} compact={compact} />
-        <Stat label="Homes remaining" value={fmt(s.homesRemaining)} compact={compact} />
-        <Stat label="Stockings filled" value={fmt(s.stockingsFilled)} compact={compact} />
-        <Stat label="Trees serviced" value={fmt(s.treesServiced)} compact={compact} />
-        <Stat label="Roofs parked on" value={fmt(s.roofsParked)} compact={compact} />
-        <Stat label="Countries crossed" value={String(s.countriesCrossed)} compact={compact} />
-        <Stat label="Time zones cleared" value={String(s.timezonesCleared)} compact={compact} />
-        <Stat label="Time zones left" value={String(s.timezonesRemaining)} compact={compact} />
-        <Stat label="Weather bypasses" value={String(s.weatherDelays)} compact={compact} />
+      <div className={`grid grid-cols-2 gap-2 sm:grid-cols-3 ${compact ? 'mb-3' : 'mb-6 gap-3'}`}>
+        <StatIconTile label="Homes visited" value={fmt(s.homesVisited)} compact={compact}>
+          <HomesVisitedIcon share={visitedShare} />
+        </StatIconTile>
+        <StatIconTile label="Homes remaining" value={fmt(s.homesRemaining)} compact={compact}>
+          <HomesRemainingIcon />
+        </StatIconTile>
+        <StatIconTile label="Stockings filled" value={fmt(s.stockingsFilled)} compact={compact}>
+          <StockingFill fill={Math.min(1, visitedShare + 0.15)} />
+        </StatIconTile>
+        <StatIconTile label="Trees serviced" value={fmt(s.treesServiced)} compact={compact}>
+          <TreeGrove litCount={treeLit} />
+        </StatIconTile>
+        <StatIconTile label="Roofs parked on" value={fmt(s.roofsParked)} compact={compact}>
+          <RooftopSleigh />
+        </StatIconTile>
+        <StatIconTile label="Countries crossed" value={String(s.countriesCrossed)} compact={compact}>
+          <WorldFlags countries={s.countriesCrossed} />
+        </StatIconTile>
+        <StatIconTile label="Time zones cleared" value={String(s.timezonesCleared)} compact={compact}>
+          <TimezoneWheel cleared={s.timezonesCleared} />
+        </StatIconTile>
+        <StatIconTile label="Time zones left" value={String(s.timezonesRemaining)} compact={compact}>
+          <TimezoneWheel cleared={s.timezonesCleared} />
+        </StatIconTile>
+        <StatIconTile label="Weather bypasses" value={String(s.weatherDelays)} compact={compact}>
+          <WeatherBypass count={s.weatherDelays} />
+        </StatIconTile>
       </div>
 
       <div className={`grid gap-3 ${compact ? 'md:grid-cols-2' : 'gap-6 lg:grid-cols-2'}`}>
@@ -143,26 +171,5 @@ export function StatsGrid({ stats: s, compact = false }: Props) {
         </motion.div>
       </div>
     </motion.section>
-  )
-}
-
-function Stat({
-  label,
-  value,
-  compact,
-}: {
-  label: string
-  value: string
-  compact?: boolean
-}) {
-  return (
-    <div className="rounded border border-[#3f6b4a]/50 bg-[#1b3326]/60 px-2 py-1.5">
-      <p className={`uppercase tracking-wide text-[#b5a89a] ${compact ? 'text-[9px]' : 'text-[10px]'}`}>
-        {label}
-      </p>
-      <p className={`font-mono text-[#f4ead8] ${compact ? 'text-xs' : 'text-sm sm:text-base'}`}>
-        {value}
-      </p>
-    </div>
   )
 }

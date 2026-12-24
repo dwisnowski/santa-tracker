@@ -125,6 +125,11 @@ export function Snowman() {
         <ellipse cx="60" cy="152" rx="36" ry="6" fill="rgba(0,0,0,0.35)" />
         <circle cx="60" cy="118" r="32" fill="#f7f4ef" stroke="#e8dfd0" strokeWidth="1" />
         <circle cx="60" cy="78" r="24" fill="#f7f4ef" stroke="#e8dfd0" strokeWidth="1" />
+        {/* Scarf sits on the neck, not on the face */}
+        <ellipse cx="60" cy="61" rx="21" ry="5.5" fill="#c41e3a" stroke="#a01830" strokeWidth="0.5" />
+        <rect x="54" y="58" width="12" height="5" rx="1" fill="#e8b84a" />
+        <path d="M 46 63 L 38 76 L 44 78 Z" fill="#c41e3a" />
+        <path d="M 74 63 L 82 78 L 76 79 Z" fill="#e8b84a" />
         <circle cx="60" cy="70" r="2" fill="#2a211c" />
         <circle cx="60" cy="78" r="2" fill="#2a211c" />
         <circle cx="60" cy="86" r="2" fill="#2a211c" />
@@ -156,8 +161,6 @@ export function Snowman() {
           <rect x="42" y="18" width="36" height="5" rx="2" fill="#c41e3a" />
           <rect x="46" y="4" width="28" height="16" rx="2" fill="#c41e3a" />
           <rect x="46" y="12" width="28" height="4" fill="#e8b84a" />
-          <path d="M 48 52 L 42 64 L 48 62 Z" fill="#c41e3a" />
-          <path d="M 72 52 L 78 66 L 72 64 Z" fill="#e8b84a" />
         </g>
       </svg>
     </div>

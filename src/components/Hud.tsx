@@ -3,6 +3,15 @@ import type { Telemetry } from '../lib/statsEngine'
 import { ChimneyReadout } from './charts/ChimneyReadout'
 import { FillMeter } from './charts/FillMeter'
 import { ProgressRing } from './charts/ProgressRing'
+import {
+  AltitudeSky,
+  CompassRose,
+  EtaSleigh,
+  GiftBurst,
+  NorthPoleClock,
+  RudolphNose,
+  SpeedGauge,
+} from './charts/telemetryWidgets'
 
 type Props = {
   telemetry: Telemetry
@@ -66,6 +75,17 @@ export function Hud({ telemetry: t, metricUnits, nextCity }: Props) {
         />
         <ChimneyReadout score={t.chimneyIntegrity} />
       </div>
+
+      <div className="mb-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+        <SpeedGauge mph={t.groundSpeedMph} />
+        <AltitudeSky altitudeFt={t.altitudeFt} />
+        <CompassRose heading={t.heading} />
+        <NorthPoleClock santaTimeUtc={t.santaTimeUtc} />
+        <GiftBurst presentsPerSec={t.presentsPerSec} />
+        <RudolphNose on={t.rudolphBeacon} />
+        <EtaSleigh etaMin={t.etaNextCityMin} />
+      </div>
+
       <Row label="Ground speed" value={`${speed.toLocaleString()}`} unit={speedUnit} />
       <Row label="Mach (gifts adjusted)" value={t.groundSpeedMach.toFixed(2)} />
       <Row label="Altitude" value={alt.toLocaleString()} unit={altUnit} />

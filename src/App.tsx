@@ -9,6 +9,7 @@ import { StatsGrid } from './components/StatsGrid'
 import { ArrivalCard } from './components/ArrivalCard'
 import { ChristmasLights } from './components/ChristmasLights'
 import { Snowman } from './components/Snowman'
+import { SantaWindow } from './components/SantaWindow'
 import { useLocalArrival } from './hooks/useLocalArrival'
 import { useSantaTelemetry } from './hooks/useSantaTelemetry'
 
@@ -70,6 +71,13 @@ export default function App() {
             santaCam={santaCam}
             telemetry={state.telemetry}
           />
+          <SantaWindow
+            mode={state.mode}
+            paused={paused}
+            nextCityName={state.nextCity.name}
+            cookiesConsumed={state.telemetry.cookiesConsumed}
+            milkLiters={state.telemetry.milkLiters}
+          />
           <div className="flex flex-wrap gap-2">
             <ToolbarButton onClick={togglePause}>{paused ? 'Resume (Space)' : 'Pause (Space)'}</ToolbarButton>
             <ToolbarButton onClick={() => setMetric((m) => !m)}>{metric ? 'mph / ft' : 'km/h / m'}</ToolbarButton>
@@ -79,7 +87,7 @@ export default function App() {
             <ToolbarButton onClick={toggleMute}>{muted ? 'Jingle off (M)' : 'Jingle on (M)'}</ToolbarButton>
             <ToolbarButton onClick={share}>Share</ToolbarButton>
           </div>
-          <Manifest progress={state.progress} />
+          <Manifest progress={state.progress} rudolphBeacon={state.telemetry.rudolphBeacon} />
           <StatsGrid stats={state.stats} compact />
         </div>
         <div className="flex w-full flex-col gap-4 lg:w-80 lg:shrink-0">
