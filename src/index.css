@@ -5,6 +5,22 @@
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 }
 
+:root {
+  --bg: #1a1614;
+  --bg-elevated: #221c18;
+  --panel: #14261c;
+  --panel-border: #3f6b4a;
+  --pine: #1f7a45;
+  --pine-bright: #3dba6a;
+  --cranberry: #c41e3a;
+  --cranberry-bright: #f0435a;
+  --gold: #e8b84a;
+  --gold-soft: #f3d48a;
+  --cream: #f4ead8;
+  --muted: #b5a89a;
+  --snow: #f7f4ef;
+}
+
 html,
 body,
 #root {
@@ -14,8 +30,8 @@ body,
 
 body {
   font-family: var(--font-sans);
-  background: #020617;
-  color: #e2e8f0;
+  background: var(--bg);
+  color: var(--cream);
 }
 
 .scanlines::after {
@@ -35,10 +51,77 @@ body {
 
 .aurora-bg {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.25), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(167, 139, 250, 0.2), transparent),
-    radial-gradient(ellipse 50% 30% at 0% 100%, rgba(34, 211, 238, 0.15), transparent),
-    #020617;
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(196, 30, 58, 0.22), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(31, 122, 69, 0.28), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 100%, rgba(232, 184, 74, 0.12), transparent),
+    #1a1614;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes snowman-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes snowman-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(18deg);
+  }
+  65% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-tree-sway {
+  animation: tree-sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-snowman-bob {
+  animation: snowman-bob 2.4s ease-in-out infinite;
+}
+
+.animate-snowman-wave {
+  animation: snowman-wave 1.2s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

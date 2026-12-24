@@ -51,7 +51,7 @@ export function SantaCamOverlay({ active, city, heading, telemetry: t }: Props) 
               <p className="font-mono text-[10px] uppercase tracking-widest text-red-300/90">Forward view</p>
               <p className="mt-1 text-lg font-semibold text-white">Routing → {city}</p>
               <motion.div
-                className="mt-2 grid grid-cols-3 gap-2 font-mono text-[10px] text-cyan-200 sm:text-xs"
+                className="mt-2 grid grid-cols-3 gap-2 font-mono text-[10px] text-[#f3d48a] sm:text-xs"
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
               >

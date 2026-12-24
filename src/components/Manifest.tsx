@@ -20,20 +20,20 @@ export function Manifest({ progress }: Props) {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-3">
-        <h3 className="mb-2 font-mono text-xs text-cyan-400">SLEIGH MANIFEST</h3>
+      <div className="rounded-lg border border-[#3f6b4a] bg-[#14261c]/85 p-3">
+        <h3 className="mb-2 font-mono text-xs text-[#e8b84a]">SLEIGH MANIFEST</h3>
         <ul className="space-y-1 text-sm">
           {recent.map((w) => (
-            <li key={w.name} className="flex justify-between font-mono text-slate-300">
-              <span>{w.name}</span>
-              <span className="text-emerald-500/80">DELIVERED</span>
+            <li key={w.name} className="flex justify-between font-mono text-[#f4ead8]">
+              <span>★ {w.name}</span>
+              <span className="text-[#3dba6a]">DELIVERED</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-3">
-        <h3 className="mb-2 font-mono text-xs text-cyan-400">REINDEER ROSTER</h3>
-        <ul className="space-y-0.5 text-xs font-mono text-slate-400">
+      <div className="rounded-lg border border-[#3f6b4a] bg-[#14261c]/85 p-3">
+        <h3 className="mb-2 font-mono text-xs text-[#e8b84a]">REINDEER ROSTER</h3>
+        <ul className="space-y-0.5 text-xs font-mono text-[#b5a89a]">
           {REINDEER.map((line) => (
             <li key={line}>{line}</li>
           ))}

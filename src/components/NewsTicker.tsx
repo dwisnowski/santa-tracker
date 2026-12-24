@@ -7,23 +7,16 @@ const FACTS = [
 ]
 
 export function NewsTicker() {
-  const text = FACTS.join('   ◆   ')
+  const segment = FACTS.join('   ◆   ')
+  const text = `${segment}   ◆   ${segment}`
   return (
-    <div className="overflow-hidden border-y border-slate-800 bg-slate-900/60 py-1.5">
+    <div className="overflow-hidden border-y border-[#3f6b4a]/50 bg-[#1b3326]/80 py-1.5">
       <p
-        className="animate-[marquee_40s_linear_infinite] whitespace-nowrap font-mono text-xs text-cyan-300/80"
-        style={{
-          animation: 'marquee 45s linear infinite',
-        }}
+        className="whitespace-nowrap font-mono text-xs text-[#f3d48a]/90"
+        style={{ animation: 'marquee 45s linear infinite' }}
       >
         {text}
       </p>
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
     </div>
   )
 }

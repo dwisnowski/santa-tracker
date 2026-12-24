@@ -7,6 +7,8 @@ import { NewsTicker } from './components/NewsTicker'
 import { Snowfall } from './components/Snowfall'
 import { StatsGrid } from './components/StatsGrid'
 import { ArrivalCard } from './components/ArrivalCard'
+import { ChristmasLights } from './components/ChristmasLights'
+import { Snowman } from './components/Snowman'
 import { useLocalArrival } from './hooks/useLocalArrival'
 import { useSantaTelemetry } from './hooks/useSantaTelemetry'
 
@@ -47,9 +49,12 @@ export default function App() {
   }
 
   return (
-    <div className="aurora-bg relative flex min-h-full flex-col">
+    <div className="aurora-bg relative flex min-h-full flex-col pb-24">
       <Snowfall />
-      <ModeBanner mode={state.mode} />
+      <div className="relative">
+        <ChristmasLights />
+        <ModeBanner mode={state.mode} />
+      </div>
       <NewsTicker />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-4 lg:flex-row">
@@ -75,6 +80,7 @@ export default function App() {
             <ToolbarButton onClick={share}>Share</ToolbarButton>
           </div>
           <Manifest progress={state.progress} />
+          <StatsGrid stats={state.stats} compact />
         </div>
         <div className="flex w-full flex-col gap-4 lg:w-80 lg:shrink-0">
           <ArrivalCard
@@ -89,14 +95,30 @@ export default function App() {
         </div>
       </main>
 
-      <div className="mx-auto w-full max-w-7xl px-4 pb-6">
-        <StatsGrid stats={state.stats} />
-      </div>
-
-      <footer className="border-t border-slate-800 px-4 py-3 text-center text-xs text-slate-500">
-        North Pole Network Operations · Humorous estimated figures only · Not affiliated with NORAD ·{' '}
-        <span className="text-slate-600">SPACE pause · M mute</span>
+      <footer className="border-t border-[#3f6b4a]/50 px-4 py-4 text-center text-xs text-[#b5a89a]">
+        <p>
+          North Pole Network Operations · Humorous estimated figures only · Not affiliated with NORAD ·{' '}
+          <span className="text-[#8a7d70]">SPACE pause · M mute</span>
+        </p>
+        <p className="mt-2 text-[#8a7d70]">
+          A{' '}
+          <a className="text-[#e8b84a] hover:underline" href="https://www.wildideazone.com/">
+            Wild Idea Zone
+          </a>{' '}
+          project ·{' '}
+          <a
+            className="text-[#e8b84a] hover:underline"
+            href="https://www.wildideazone.com/projects/santa-tracker"
+          >
+            About this build
+          </a>{' '}
+          ·{' '}
+          <a className="text-[#e8b84a] hover:underline" href="https://www.wildideazone.com/projects">
+            More projects
+          </a>
+        </p>
       </footer>
+      <Snowman />
     </div>
   )
 }
@@ -117,8 +139,8 @@ function ToolbarButton({
       aria-pressed={active}
       className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
         active
-          ? 'border-red-500 bg-red-950/80 text-red-200 shadow shadow-red-900/40'
-          : 'border-slate-700 bg-slate-900/80 text-cyan-200 hover:border-cyan-600 hover:bg-slate-800'
+          ? 'border-[#c41e3a] bg-[#3d1218]/90 text-[#f3d48a] shadow shadow-[#c41e3a]/30'
+          : 'border-[#3f6b4a] bg-[#14261c] text-[#f3d48a] hover:border-[#e8b84a] hover:bg-[#1b3326]'
       }`}
     >
       {children}

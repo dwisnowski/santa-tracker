@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { formatDuration, intervalToDuration } from 'date-fns'
 import type { FlightMode } from '../lib/christmasCalendar'
 import { msUntilLaunch } from '../lib/christmasCalendar'
+import { ChristmasTree } from './ChristmasTree'
 
 type Props = {
   mode: FlightMode
@@ -34,27 +35,38 @@ export function ModeBanner({ mode, now = new Date() }: Props) {
 
   return (
     <motion.header
-      className="border-b border-cyan-900/50 bg-slate-950/80 px-4 py-3 backdrop-blur"
+      className="relative border-b border-[#3f6b4a]/60 bg-[#14261c]/90 px-4 py-3 pt-6 backdrop-blur"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-cyan-400/90">SANTA COMMAND CENTER</p>
-          <h1 className="text-lg font-semibold text-white sm:text-xl">{title}</h1>
-          <p className="text-sm text-slate-400">{sub}</p>
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-1 items-start gap-2 sm:items-center sm:gap-3">
+          <ChristmasTree className="hidden shrink-0 sm:block" size={56} />
+          <a
+            className="wiz-home shrink-0 rounded-md ring-[#e8b84a]/40 hover:ring-2"
+            href="https://www.wildideazone.com/"
+            title="Wild Idea Zone: more projects"
+          >
+            <img src="/wild-idea-zone.svg" alt="Wild Idea Zone" width={28} height={28} />
+          </a>
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-xs tracking-widest text-[#e8b84a]">SANTA COMMAND CENTER</p>
+            <h1 className="text-lg font-semibold text-[#f4ead8] sm:text-xl">{title}</h1>
+            <p className="text-sm text-[#b5a89a]">{sub}</p>
+          </div>
+          <ChristmasTree className="hidden shrink-0 sm:ml-2 sm:block" size={56} />
         </div>
         {countdown && (
           <div
-            className="mt-2 rounded border border-amber-500/40 bg-amber-950/30 px-4 py-2 font-mono text-amber-200 sm:mt-0"
+            className="mt-2 rounded border border-[#e8b84a]/50 bg-[#1b3326] px-4 py-2 font-mono text-[#f3d48a] sm:mt-0"
             aria-live="polite"
           >
             T− {countdown || '—'}
           </div>
         )}
         {mode === 'LIVE' && (
-          <span className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-red-400 sm:mt-0">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
+          <span className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-[#f0435a] sm:mt-0">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#c41e3a]" />
             LIVE
           </span>
         )}

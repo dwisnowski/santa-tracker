@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 export function Snowfall() {
   const flakes = useMemo(
     () =>
-      Array.from({ length: 40 }, (_, i) => ({
+      Array.from({ length: 55 }, (_, i) => ({
         id: i,
         left: `${(i * 17) % 100}%`,
         delay: `${(i % 10) * 0.7}s`,
@@ -18,7 +18,7 @@ export function Snowfall() {
       {flakes.map((f) => (
         <span
           key={f.id}
-          className="absolute rounded-full bg-white/40 animate-[fall_linear_infinite]"
+          className="absolute rounded-full bg-[#f7f4ef]/50 animate-[fall_linear_infinite]"
           style={{
             left: f.left,
             width: f.size,

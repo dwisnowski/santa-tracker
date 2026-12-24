@@ -16,6 +16,46 @@ type SceneProps = {
   onPing: (label: string) => void
 }
 
+const GRATICULE_RADIUS = 1.004
+const GRATICULE_STEP_DEG = 30
+
+function Graticule() {
+  const lines = useMemo(() => {
+    const material = new THREE.LineBasicMaterial({
+      color: '#e8b84a',
+      transparent: true,
+      opacity: 0.14,
+    })
+    const group: THREE.Line[] = []
+
+    for (let lat = -60; lat <= 60; lat += GRATICULE_STEP_DEG) {
+      const pts: THREE.Vector3[] = []
+      for (let lng = -180; lng <= 180; lng += 3) {
+        pts.push(latLngToVector3(lat, lng, GRATICULE_RADIUS))
+      }
+      group.push(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material))
+    }
+
+    for (let lng = -180; lng < 180; lng += GRATICULE_STEP_DEG) {
+      const pts: THREE.Vector3[] = []
+      for (let lat = -90; lat <= 90; lat += 3) {
+        pts.push(latLngToVector3(lat, lng, GRATICULE_RADIUS))
+      }
+      group.push(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material))
+    }
+
+    return group
+  }, [])
+
+  return (
+    <group>
+      {lines.map((line, i) => (
+        <primitive key={i} object={line} />
+      ))}
+    </group>
+  )
+}
+
 function Earth({
   position,
   trail,
@@ -26,8 +66,7 @@ function Earth({
 }: SceneProps) {
   const earthRef = useRef<THREE.Mesh>(null)
   const sleighRef = useRef<THREE.Group>(null)
-  const nightMap = useTexture('/earth-night.jpg')
-  const bumpMap = useTexture('/earth-night.jpg')
+  const [dayMap, nightMap] = useTexture(['/earth-day.jpg', '/earth-night.jpg'])
   const { camera } = useThree()
   const dragging = useRef(false)
   const idleTimer = useRef(0)
@@ -94,26 +133,33 @@ function Earth({
 
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[5, 3, 5]} intensity={1.2} />
-      <directionalLight position={[-4, -2, -3]} intensity={0.25} color="#22d3ee" />
+      <ambientLight intensity={0.48} color="#f3d48a" />
+      <directionalLight position={[5, 3, 5]} intensity={1.05} />
+      <directionalLight position={[-4, -2, -3]} intensity={0.35} color="#3dba6a" />
+      <hemisphereLight args={['#1f7a45', '#1a1614', 0.55]} />
       <Stars radius={80} depth={40} count={1200} factor={3} saturation={0} fade speed={0.5} />
 
       <mesh ref={earthRef} onClick={onSphereClick}>
         <sphereGeometry args={[1, 64, 64]} />
         <meshStandardMaterial
-          map={nightMap}
-          bumpMap={bumpMap}
-          bumpScale={0.02}
-          roughness={0.85}
-          metalness={0.05}
+          map={dayMap}
+          color="#0a1524"
+          emissiveMap={nightMap}
+          emissive="#ffcc7a"
+          emissiveIntensity={1.85}
+          bumpMap={dayMap}
+          bumpScale={0.045}
+          roughness={0.88}
+          metalness={0.04}
         />
       </mesh>
+
+      <Graticule />
 
       <mesh scale={1.015}>
         <sphereGeometry args={[1, 48, 48]} />
         <meshBasicMaterial
-          color="#38bdf8"
+          color="#3dba6a"
           transparent
           opacity={0.08}
           side={THREE.BackSide}

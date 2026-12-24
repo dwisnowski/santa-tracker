@@ -29,28 +29,28 @@ export function ArrivalCard({
 
   return (
     <motion.section
-      className="rounded-lg border border-amber-500/35 bg-gradient-to-br from-amber-950/40 to-slate-950/90 p-4 shadow-lg shadow-amber-950/25"
+      className="rounded-lg border border-[#c41e3a]/40 bg-gradient-to-br from-[#1b3326] to-[#14261c]/95 p-4 shadow-lg shadow-black/25"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       aria-live="polite"
     >
-      <h2 className="font-mono text-xs tracking-wider text-amber-300">YOUR DELIVERY WINDOW</h2>
-      <p className="mt-1 text-[11px] text-slate-500">
+      <h2 className="font-mono text-xs tracking-wider text-[#e8b84a]">YOUR DELIVERY WINDOW</h2>
+      <p className="mt-1 text-[11px] text-[#b5a89a]">
         Approximate · westbound route · local midnight Dec 24→25
       </p>
 
       {geo.status === 'prompting' && (
-        <p className="mt-3 font-mono text-xs text-slate-400">Requesting rooftop coordinates…</p>
+        <p className="mt-3 font-mono text-xs text-[#b5a89a]">Requesting rooftop coordinates…</p>
       )}
 
       {showPicker && (
         <div className="mt-3">
-          <label className="font-mono text-[10px] text-slate-500" htmlFor="tz-select">
+          <label className="font-mono text-[10px] text-[#b5a89a]" htmlFor="tz-select">
             Time zone {geo.status === 'denied' ? '(location unavailable)' : ''}
           </label>
           <select
             id="tz-select"
-            className="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1.5 font-mono text-xs text-cyan-100"
+            className="mt-1 w-full rounded border border-[#3f6b4a] bg-[#221c18] px-2 py-1.5 font-mono text-xs text-[#f4ead8]"
             value={timeZone}
             onChange={(e) => setTimeZone(e.target.value)}
           >
@@ -66,7 +66,7 @@ export function ArrivalCard({
           {geo.status === 'denied' && (
             <button
               type="button"
-              className="mt-2 font-mono text-[10px] text-cyan-500 underline-offset-2 hover:underline"
+              className="mt-2 font-mono text-[10px] text-[#e8b84a] underline-offset-2 hover:underline"
               onClick={onRequestGeo}
             >
               Try location again
@@ -76,7 +76,7 @@ export function ArrivalCard({
       )}
 
       {geo.status === 'granted' && (
-        <p className="mt-2 font-mono text-[10px] text-emerald-500/80">
+        <p className="mt-2 font-mono text-[10px] text-[#3dba6a]/90">
           Sector locked from your device · {timeZone !== DEFAULT_TIMEZONE ? timeZone : 'local time'}
         </p>
       )}
@@ -96,8 +96,8 @@ function CountdownDisplay({ ms }: { ms: number }) {
   const { h, m, s } = formatCountdownParts(ms)
   return (
     <div>
-      <p className="text-sm text-amber-100/90">Arrives at your home in</p>
-      <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+      <p className="text-sm text-[#f3d48a]/90">Arrives at your home in</p>
+      <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#f4ead8] sm:text-3xl">
         {h.toLocaleString()}h {String(m).padStart(2, '0')}m {String(s).padStart(2, '0')}s
       </p>
     </div>
@@ -107,9 +107,9 @@ function CountdownDisplay({ ms }: { ms: number }) {
 function VisitedDisplay({ at, timeZone }: { at: Date; timeZone: string }) {
   return (
     <div>
-      <p className="text-sm text-emerald-200/90">Santa visited you at</p>
-      <p className="mt-1 font-mono text-base text-white">{formatVisitLocal(at, timeZone)}</p>
-      <p className="mt-2 text-xs text-slate-500">Hope the cookies were worth the trip.</p>
+      <p className="text-sm text-[#3dba6a]/90">Santa visited you at</p>
+      <p className="mt-1 font-mono text-base text-[#f4ead8]">{formatVisitLocal(at, timeZone)}</p>
+      <p className="mt-2 text-xs text-[#b5a89a]">Hope the cookies were worth the trip.</p>
     </div>
   )
 }
