@@ -10,6 +10,7 @@ import { ArrivalCard } from './components/ArrivalCard'
 import { ChristmasLights } from './components/ChristmasLights'
 import { Snowman } from './components/Snowman'
 import { SantaWindow } from './components/SantaWindow'
+import { RouteAgenda } from './components/RouteAgenda'
 import { useLocalArrival } from './hooks/useLocalArrival'
 import { useSantaTelemetry } from './hooks/useSantaTelemetry'
 
@@ -17,6 +18,13 @@ export default function App() {
   const [paused, setPaused] = useState(false)
   const [metric, setMetric] = useState(false)
   const [santaCam, setSantaCam] = useState(false)
+  const [santaWindowOpen, setSantaWindowOpen] = useState(() => {
+    try {
+      return localStorage.getItem('santa-window-open') !== 'false'
+    } catch {
+      return true
+    }
+  })
   const [muted, setMuted] = useState(true)
   const state = useSantaTelemetry(paused)
   const arrivalState = useLocalArrival()
@@ -24,6 +32,17 @@ export default function App() {
   const togglePause = useCallback(() => setPaused((p) => !p), [])
   const toggleMute = useCallback(() => setMuted((m) => !m), [])
   const toggleSantaCam = useCallback(() => setSantaCam((c) => !c), [])
+  const toggleSantaWindow = useCallback(() => {
+    setSantaWindowOpen((open) => {
+      const next = !open
+      try {
+        localStorage.setItem('santa-window-open', String(next))
+      } catch {
+        /* private mode */
+      }
+      return next
+    })
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,18 +55,6 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [togglePause, toggleMute])
-
-  const share = async () => {
-    const city = state.nextCity.name
-    const text = `Santa Command Center — currently routing toward ${city}. Track the mission live.`
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Santa Command Center', text, url: window.location.href })
-      } catch {
-        /* dismissed */
-      }
-    }
-  }
 
   return (
     <div className="aurora-bg relative flex min-h-full flex-col pb-24">
@@ -71,21 +78,27 @@ export default function App() {
             santaCam={santaCam}
             telemetry={state.telemetry}
           />
-          <SantaWindow
-            mode={state.mode}
-            paused={paused}
-            nextCityName={state.nextCity.name}
-            cookiesConsumed={state.telemetry.cookiesConsumed}
-            milkLiters={state.telemetry.milkLiters}
-          />
+          {santaWindowOpen && (
+            <SantaWindow
+              mode={state.mode}
+              paused={paused}
+              nextCityName={state.nextCity.name}
+              cookiesConsumed={state.telemetry.cookiesConsumed}
+              milkLiters={state.telemetry.milkLiters}
+            />
+          )}
           <div className="flex flex-wrap gap-2">
             <ToolbarButton onClick={togglePause}>{paused ? 'Resume (Space)' : 'Pause (Space)'}</ToolbarButton>
-            <ToolbarButton onClick={() => setMetric((m) => !m)}>{metric ? 'mph / ft' : 'km/h / m'}</ToolbarButton>
+            <ToolbarButton onClick={() => setMetric((m) => !m)}>
+              {metric ? 'km/h / m' : 'mph / ft'}
+            </ToolbarButton>
+            <ToolbarButton onClick={toggleSantaWindow} active={santaWindowOpen}>
+              {santaWindowOpen ? 'Santa Window ON' : 'Santa Window'}
+            </ToolbarButton>
             <ToolbarButton onClick={toggleSantaCam} active={santaCam}>
               {santaCam ? 'Santa Cam ON' : 'Santa Cam'}
             </ToolbarButton>
             <ToolbarButton onClick={toggleMute}>{muted ? 'Jingle off (M)' : 'Jingle on (M)'}</ToolbarButton>
-            <ToolbarButton onClick={share}>Share</ToolbarButton>
           </div>
           <Manifest progress={state.progress} rudolphBeacon={state.telemetry.rudolphBeacon} />
           <StatsGrid stats={state.stats} compact />
@@ -98,6 +111,12 @@ export default function App() {
             manualTz={arrivalState.manualTz}
             geo={arrivalState.geo}
             onRequestGeo={arrivalState.requestGeo}
+          />
+          <RouteAgenda
+            progress={state.progress}
+            mode={state.mode}
+            geo={arrivalState.geo}
+            timeZone={arrivalState.timeZone}
           />
           <Hud telemetry={state.telemetry} metricUnits={metric} nextCity={state.nextCity.name} />
         </div>
